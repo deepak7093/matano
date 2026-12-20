@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+.local/
+ui/public/config.json

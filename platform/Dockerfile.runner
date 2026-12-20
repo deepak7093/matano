@@ -1,0 +1,13 @@
+# A qualified processing image is an explicit input; this Dockerfile does not
+# convert the legacy processing release to supported runtimes.
+ARG MATANO_RELEASE_IMAGE
+FROM ${MATANO_RELEASE_IMAGE}
+USER root
+WORKDIR /opt/platform
+COPY platform/package.json platform/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund \
+ && node -e "if(Number(process.versions.node.split('.')[0])<24)process.exit(1)" \
+ && test -f /opt/matano/infra/dist/bin/app.js \
+ && test -d /opt/matano/local-assets
+COPY platform/dist/functions/ ./
+CMD ["node", "/opt/platform/runner.mjs"]

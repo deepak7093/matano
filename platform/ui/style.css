@@ -1,0 +1,259 @@
+:root {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #dbe4ee;
+  background: #0c1118;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  background: #8ee3c2;
+  color: #09251d;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: 600;
+  margin: 5px 8px 5px 0;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #8ee3c2;
+  outline-offset: 3px;
+}
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+aside {
+  width: 245px;
+  background: #101822;
+  border-right: 1px solid #25303f;
+  padding: 32px 22px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 21px;
+  color: #a6eed2;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8c9aab;
+  margin-top: 26px;
+}
+nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 28px;
+}
+nav button {
+  text-align: left;
+  background: none;
+  color: #9cabbc;
+  font-weight: 500;
+  margin: 0;
+  padding: 12px;
+}
+nav .selected {
+  background: #1c332f;
+  color: #b5f7db;
+}
+footer {
+  margin-top: auto;
+  font-size: 12px;
+  color: #8294a7;
+  line-height: 1.8;
+}
+footer button {
+  display: block;
+  background: transparent;
+  color: #dbe4ee;
+  padding-left: 0;
+}
+main {
+  padding: 44px 5%;
+  width: 100%;
+  max-width: 1400px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+header .eyebrow {
+  margin: 0;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 19px;
+  margin: 5px 0 18px;
+}
+p {
+  color: #9dacc0;
+  line-height: 1.65;
+}
+.badge {
+  background: #1b302d;
+  border: 1px solid #315a4e;
+  border-radius: 30px;
+  color: #a6eed2;
+  padding: 7px 14px;
+  font-size: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cards h2 {
+  font-size: 23px;
+}
+.cards section p {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+section {
+  background: #121c28;
+  border: 1px solid #263346;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 22px;
+}
+small {
+  color: #8a9bb1;
+}
+label {
+  display: block;
+  font-size: 12px;
+  color: #aab8c9;
+  margin: 15px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  background: #0d1520;
+  color: #e4edf8;
+  border: 1px solid #344357;
+  border-radius: 6px;
+  padding: 11px;
+  margin-top: 7px;
+}
+textarea {
+  font-family: ui-monospace, monospace;
+  line-height: 1.65;
+  resize: vertical;
+}
+pre {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #b7c9dd;
+  max-height: 450px;
+  overflow: auto;
+}
+.row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.row label {
+  flex: 1;
+}
+.error {
+  background: #3d2025;
+  color: #ffc4cb;
+  border: 1px solid #7d414b;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.welcome {
+  padding: 12vh 12%;
+  max-width: 1100px;
+}
+.welcome h1 {
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.1;
+  max-width: 800px;
+  margin: 34px 0;
+}
+.welcome > p {
+  max-width: 540px;
+}
+.welcome button {
+  margin-top: 25px;
+}
+article {
+  margin-top: 20px;
+  border-top: 1px solid #344357;
+  padding-top: 16px;
+}
+@media (max-width: 760px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 20px;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-top: 14px;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+  footer {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 25px 5%;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 30px;
+  }
+}
